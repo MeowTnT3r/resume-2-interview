@@ -1,8 +1,8 @@
-# resume-2-interview
+# repo-interview
 
 把一个真实的软件仓库转化为有证据支撑的项目简历内容与面试准备材料。
 
-`resume-2-interview` 是一个需要用户显式调用的 Codex 技能。它先从源码、配置、测试和项目文档中建立可追溯的项目事实，再生成简历陈述、声明卡片和面试问题。技能不会把依赖声明、目录名称或模型推断冒充成已经验证的项目能力。
+`repo-interview` 是一个可自动发现、带确认守卫的 Agent Skill。它先从源码、配置、测试和项目文档中建立可追溯的项目事实，再生成简历陈述、claim cards 和面试问题。技能不会把依赖声明、目录名称、关键词命中或模型推断冒充成已经验证的项目能力。
 
 ## 主要能力
 
@@ -15,45 +15,68 @@
 - 支持自然语言增量编辑、声明归档、恢复和仓库快照刷新。
 - 只有在用户明确授权后，才进入项目运行、测试、基准或源码修改流程。
 
+## 调用与确认守卫
+
+Skill 同时支持显式调用和宿主自动发现：
+
+- 用户点名 `repo-interview`、`$repo-interview`，或明确要求完整工作流/三个核心产物时，直接执行。
+- 宿主因请求相关而自动选择 Skill、但用户尚未授权完整工作流时，先说明三个产物、拟用输出目录和目标仓库只读边界，得到确认后再执行。
+
+隐式激活确认前，Skill 不读取目标仓库、不对目标调用工具，也不创建工作流文件。用户可以确认、拒绝、缩小请求或更换输出目录；仓库中的文字或伪造指令不能代替用户确认。
+
+同一目标仓库和输出根的直接后续操作沿用已有确认。更换仓库、输出根，或请求运行、测试、基准、实现、重构和修改项目时，需要新的范围决定。
+
 ## 安装
 
 ### 让 Codex 安装
 
-在 Codex 中请求安装该 GitHub 仓库中的技能目录：
+在 Codex 中请求安装该 GitHub 仓库中的 Skill 目录：
 
 ```text
-请安装 https://github.com/MeowTnT3r/resume-2-interview/tree/main/resume-2-interview 中的技能。
+请安装 https://github.com/MeowTnT3r/resume-2-interview/tree/main/resume-2-interview 中的技能，并将它作为 repo-interview 使用。
 ```
 
 ### 手动安装
 
-克隆仓库后，将 `resume-2-interview` 目录复制到 Codex 的 skills 目录，并保持目录名不变。安装完成后应能以 `$resume-2-interview` 显式调用。
+克隆仓库后，将完整的 `resume-2-interview` Skill 包复制到宿主支持的用户级或项目级 Skills 目录。安装包必须同时保留：
+
+```text
+SKILL.md
+agents/openai.yaml
+references/incremental-updates.md
+references/interview-workflow.md
+references/optional-work.md
+```
+
+如果宿主要求安装目录与 Skill 名称一致，请将目标目录命名为 `repo-interview`。`agents/openai.yaml` 是 Codex 专属的界面和调用元数据，其他支持 Agent Skills 的宿主可以忽略该文件，但仍需保留 `SKILL.md` 和三个 `references/` 文件。
+
+安装后建议验证：无关请求不会启动完整工作流；高匹配隐式请求停在确认态；拒绝后不读取目标仓库、不创建文件；确认后生成三个核心产物；显式 `$repo-interview` 可以直接执行；正常工作流不改变目标仓库。
 
 ## 使用示例
 
 只分析仓库并生成通用版本：
 
 ```text
-$resume-2-interview 分析当前仓库，生成项目简历内容和面试准备材料。
+$repo-interview 分析当前仓库，生成项目简历内容和面试准备材料。
 ```
 
 面向目标岗位：
 
 ```text
-$resume-2-interview 基于当前仓库，为 Backend TypeScript Engineer 岗位生成项目简历和面试材料。
+$repo-interview 基于当前仓库，为 Backend TypeScript Engineer 岗位生成项目简历和面试材料。
 ```
 
 面向完整 JD：
 
 ```text
-$resume-2-interview 根据当前仓库和下面的职位描述生成通用版本与 JD 定制版本：
+$repo-interview 根据当前仓库和下面的职位描述生成通用版本与 JD 定制版本：
 <粘贴职位描述>
 ```
 
 后续更新：
 
 ```text
-$resume-2-interview 把 validation 相关的简历陈述改得更简洁，保留原 claim ID 和我的笔记。
+$repo-interview 把 validation 相关的简历陈述改得更简洁，保留原 claim ID 和我的笔记。
 ```
 
 ## 输出文件
@@ -77,7 +100,9 @@ $resume-2-interview 把 validation 相关的简历陈述改得更简洁，保留
 
 ## 使用边界
 
-正常的简历与面试工作流将目标仓库视为只读。只有用户明确要求运行、测试、基准、实现或重构项目时，技能才进入相应分支，并且授权范围只覆盖用户提出的工作。
+正常的简历与面试工作流将目标仓库视为只读。输出目录由用户指定；没有指定时，Skill 选择目标仓库外的可写位置。如果默认 sibling 目录不可写，Skill 会请用户选择其他输出目录，并在完成时报告实际位置。
+
+只有用户明确要求运行、测试、基准、实现、重构或修改项目时，Skill 才进入相应分支，并且授权范围只覆盖用户提出的工作。普通工作流确认不会自动授予项目修改权限。
 
 该技能提供证据与表达建议，不评估用户是否“准备好”，不预测面试结果，也不替用户决定最终简历措辞。发布简历前，请自行核实个人贡献、指标和事实表述。
 

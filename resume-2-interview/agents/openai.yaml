@@ -1,7 +1,7 @@
 interface:
-  display_name: "Resume to Interview"
+  display_name: "Repo Interview"
   short_description: "Turn a repository into resume and interview material"
-  default_prompt: "Use $resume-2-interview with my local repository to create project resume and interview material."
+  default_prompt: "Use $repo-interview with my local repository to create project resume and interview material."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
