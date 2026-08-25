@@ -1,0 +1,15 @@
+.skill-staging/
+.scratch/
+tests/
+docs/
+AGENTS.md
+
+*.log
+last-message.txt
+.env
+.env.*
+*.zip
+
+PROJECT_FACTS.md
+PROJECT_RESUME.md
+INTERVIEW_GUIDE.md

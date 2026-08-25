@@ -1,0 +1,7 @@
+interface:
+  display_name: "Resume to Interview"
+  short_description: "Turn a repository into resume and interview material"
+  default_prompt: "Use $resume-2-interview with my local repository to create project resume and interview material."
+
+policy:
+  allow_implicit_invocation: false
