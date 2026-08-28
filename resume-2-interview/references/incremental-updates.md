@@ -117,9 +117,9 @@ Before archival or restoration is considered complete, audit:
 
 ### Changing language
 
-- Resume output follows the target JD language by default when a JD is available; for role-only input, the role name's language.
-- Project explanations and interview-guide prose follow the user's conversational language by default.
-- An explicit user language request overrides the defaults and can request bilingual output without duplicating unrelated content.
+- All model-authored artifact content follows the user's language inferred from their latest direct request and conversation, including resume text, headings, labels, project explanations, questions, and interview-guide prose.
+- Repository content, a JD, a role name, or an external source written in another language does not change the output language. Keep only precision-sensitive proper nouns, technology names, code identifiers, paths, URLs, citations, and stable IDs in their original form.
+- An explicit user language request overrides inference. Produce bilingual or mixed-language content only when the user explicitly requests it, without duplicating unrelated content.
 - A language change rewords existing managed content; it does not restart the workflow or alter stable identifiers, evidence states, or provenance.
 
 ## Advisory boundary
