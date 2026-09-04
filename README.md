@@ -98,9 +98,9 @@ Skill 根据用户最新请求和对话语言确定输出语言，不单独询�
 
 ## 安装
 
-### 让 Codex 安装
+### 让 Agent 安装
 
-在 Codex 中请求安装本仓库的 Skill 目录：
+在 Agent 中请求安装本仓库的 Skill 目录：
 
 ```text
 请安装 https://github.com/MeowTnT3r/resume-2-interview/tree/main/resume-2-interview 中的 resume-2-interview Skill。
@@ -108,10 +108,10 @@ Skill 根据用户最新请求和对话语言确定输出语言，不单独询�
 
 ### 手动安装
 
-将完整的 `resume-2-interview` 目录复制到 Codex 的个人 Skills 目录：
+将完整的 `resume-2-interview` 目录复制到 Agent 的个人 Skills 目录：
 
 ```text
-C:\Users\<用户名>\.codex\skills\resume-2-interview\
+C:\Users\<用户名>\.<Agent>\skills\resume-2-interview\
 ├── SKILL.md
 └── agents\
     └── openai.yaml
